@@ -1,0 +1,109 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #f5f4f1;
+  --surface: #ffffff;
+  --surface-warm: #edecE8;
+  --border: rgba(22, 20, 17, 0.12);
+  --border-strong: rgba(22, 20, 17, 0.28);
+  --ink: #141210;
+  --ink-dim: #55524b;
+  --ink-faint: #8e8a82;
+  --accent: #c2410c;
+  --accent-soft: #fdeee4;
+  --accent-deep: #9a3412;
+  --sage: #707070;
+  --sage-soft: #e7e7e5;
+  --gold: #8e8b86;
+  --shadow: 0 1px 2px rgba(22, 20, 17, 0.05), 0 10px 30px rgba(22, 20, 17, 0.09);
+  --shadow-lg: 0 1px 1px rgba(22, 20, 17, 0.04), 0 4px 10px rgba(22, 20, 17, 0.06), 0 28px 70px rgba(22, 20, 17, 0.17);
+  --radius: 14px;
+  --font-display: "Instrument Serif", Georgia, serif;
+  --font-body: "Plus Jakarta Sans", "Segoe UI", sans-serif;
+  --font-mono: "Azeret Mono", "Courier New", monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background:
+    radial-gradient(1100px 520px at 82% -8%, rgba(255, 255, 255, 0.85), transparent 62%),
+    linear-gradient(180deg, #faf9f7 0%, var(--bg) 55%, #efeeea 100%);
+  background-attachment: fixed;
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  margin: 0;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-code {
+  font-family: var(--font-mono);
+}
+
+.font-body-sans {
+  font-family: var(--font-body);
+}
+
+/* Animations */
+@keyframes blink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0.12; }
+}
+
+@keyframes pulseDot {
+  0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(26, 26, 26, 0.4); }
+  70% { transform: scale(1.15); box-shadow: 0 0 0 8px rgba(26, 26, 26, 0); }
+  100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(26, 26, 26, 0); }
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-pulse-dot {
+  animation: pulseDot 1.6s infinite;
+}
+
+.animate-blink {
+  animation: blink 1.6s steps(1) infinite;
+}
+
+.animate-fade-up {
+  animation: fadeUp 0.6s cubic-bezier(0.2, 0.7, 0.3, 1) both;
+}
+
+.typing-cursor::after {
+  content: "|";
+  color: var(--accent);
+  margin-left: 2px;
+  animation: blink 0.9s steps(1) infinite;
+}
+
+/* Scrollbars */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #efeeea;
+}
+::-webkit-scrollbar-thumb {
+  background: #c7c4be;
+  border-radius: 8px;
+  border: 2px solid #efeeea;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #a5a19a;
+}

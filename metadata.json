@@ -1,0 +1,8 @@
+{
+  "name": "Moghith B K — Portfolio & Admin Console",
+  "description": "Personal portfolio and content management system for Moghith B K featuring projects, experience, certificates, and live Supabase sync.",
+  "permissions": [],
+  "capabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
